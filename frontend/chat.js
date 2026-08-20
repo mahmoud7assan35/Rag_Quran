@@ -51,12 +51,16 @@ if (sidebarOverlay) {
     sidebarOverlay.addEventListener("click", closeSidebar);
 }
 
-// ── Theme Handling (Default: Dark Mode) ──
+// ── Theme Handling (Default: Light Mode) ──
 function initTheme() {
-    // Force default to dark on load
-    document.body.classList.add("dark-theme");
-    document.body.classList.remove("light-theme");
-    localStorage.setItem("quran_theme", "dark");
+    const savedTheme = localStorage.getItem("quran_theme_pref") || "light";
+    if (savedTheme === "dark") {
+        document.body.classList.add("dark-theme");
+        document.body.classList.remove("light-theme");
+    } else {
+        document.body.classList.remove("dark-theme");
+        document.body.classList.add("light-theme");
+    }
 }
 
 themeToggle.addEventListener("click", () => {
@@ -64,11 +68,11 @@ themeToggle.addEventListener("click", () => {
     if (isDark) {
         document.body.classList.remove("dark-theme");
         document.body.classList.add("light-theme");
-        localStorage.setItem("quran_theme", "light");
+        localStorage.setItem("quran_theme_pref", "light");
     } else {
         document.body.classList.add("dark-theme");
         document.body.classList.remove("light-theme");
-        localStorage.setItem("quran_theme", "dark");
+        localStorage.setItem("quran_theme_pref", "dark");
     }
 });
 
