@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=1280">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>بوابة القرآن — ابحث في كتاب الله</title>
     <meta name="description" content="بوابة القرآن: ابحث في كتاب الله العزيز، واكتشف الآيات التي تجيب عن تساؤلاتك، بدليل من كلام الله نفسه.">
     
@@ -31,6 +31,9 @@
     </div>
 
     <div class="app-layout">
+        
+        <!-- Sidebar Overlay (mobile) -->
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
         
         <!-- ══════════════════════════════════════════════════════════
              LEFT SIDEBAR (المحادثات السابقة والهوية)
@@ -164,10 +167,15 @@
             
             <!-- Top Navbar -->
             <header class="top-navbar">
-                <div class="nav-links">
-                    <a href="#" class="nav-item active" id="nav-home">الرئيسية</a>
-                    <a href="#" class="nav-item" id="nav-guide">دليل البوابة</a>
-                    <a href="#" class="nav-item" id="nav-why">لماذا البوابة</a>
+                <div style="display:flex;align-items:center;gap:10px;">
+                    <button class="mobile-menu-btn" id="mobile-menu-btn" title="القائمة">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                    </button>
+                    <div class="nav-links">
+                        <a href="#" class="nav-item active" id="nav-home">الرئيسية</a>
+                        <a href="#" class="nav-item" id="nav-guide">دليل البوابة</a>
+                        <a href="#" class="nav-item" id="nav-why">لماذا البوابة</a>
+                    </div>
                 </div>
                 <button class="theme-toggle" id="theme-toggle" title="تبديل المظهر">
                     <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">

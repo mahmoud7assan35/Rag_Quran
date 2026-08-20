@@ -1224,34 +1224,246 @@ body.dark-theme .fiqh-alert-banner {
 }
 
 /* ── Responsive ── */
+
+/* ── Tablet (≤1100px) ── */
 @media (max-width: 1100px) {
     .why-quran-card {
         display: none;
     }
 }
 
+/* ── Small Tablet / Large Phone (≤900px) ── */
 @media (max-width: 900px) {
     .sidebar {
+        position: fixed;
+        top: 0;
+        right: -320px;
+        width: 290px;
+        height: 100vh;
+        z-index: 1000;
+        transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: -8px 0 30px rgba(0,0,0,0.3);
+    }
+    .sidebar.open {
+        right: 0;
+    }
+    .sidebar-overlay {
         display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.5);
+        z-index: 999;
+    }
+    .sidebar-overlay.show {
+        display: block;
+    }
+    .mobile-menu-btn {
+        display: flex !important;
     }
     .features-grid {
         grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
     }
     .hero-title {
-        font-size: 2.8rem;
+        font-size: 1.9rem;
+    }
+    .hero-subtitle {
+        font-size: 0.82rem;
+    }
+    .top-navbar {
+        padding: 0 16px;
+    }
+    .scroll-container {
+        padding: 0 16px 12px 16px;
+    }
+    .sticky-chat-input {
+        left: 16px;
+        right: 16px;
+    }
+    .nav-links {
+        gap: 14px;
+    }
+    .nav-item {
+        font-size: 0.82rem;
     }
 }
 
+/* ── Phone (≤600px) ── */
 @media (max-width: 600px) {
     .features-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        margin: 16px 0 16px 0;
+    }
+    .feature-card {
+        padding: 14px 10px;
+    }
+    .feature-card h3 {
+        font-size: 0.82rem;
+    }
+    .feature-card p {
+        font-size: 0.7rem;
+    }
+    .feature-icon-circle {
+        width: 36px;
+        height: 36px;
+        margin-bottom: 8px;
+    }
+    .feature-icon-circle svg {
+        width: 16px;
+        height: 16px;
     }
     .hero-title {
-        font-size: 2.2rem;
+        font-size: 1.7rem;
+        gap: 6px;
+    }
+    .hero-subtitle {
+        font-size: 0.78rem;
+        max-width: 100%;
     }
     .scroll-container {
-        padding: 10px 16px;
+        padding: 0 12px 12px 12px;
     }
+    .search-card {
+        padding: 8px 12px 6px 12px;
+        border-radius: 14px;
+    }
+    .sadqa-header {
+        font-size: 0.88rem;
+    }
+    .name-text {
+        font-size: 0.85rem;
+    }
+    .search-textarea {
+        font-size: 0.88rem;
+        min-height: 30px;
+    }
+    .send-btn {
+        width: 32px;
+        height: 32px;
+    }
+    .suggestion-chips {
+        gap: 4px;
+    }
+    .chip {
+        padding: 3px 8px;
+        font-size: 0.7rem;
+    }
+    .chip svg {
+        width: 12px;
+        height: 12px;
+    }
+    .sticky-chat-input {
+        left: 10px;
+        right: 10px;
+        bottom: 12px;
+    }
+    .input-container {
+        padding: 4px 6px 4px 14px;
+    }
+    .input-container input {
+        font-size: 0.88rem;
+    }
+    .top-navbar {
+        height: 44px;
+        padding: 0 12px;
+    }
+    .nav-links {
+        gap: 10px;
+    }
+    .nav-item {
+        font-size: 0.78rem;
+    }
+    .theme-toggle {
+        width: 30px;
+        height: 30px;
+    }
+    .theme-toggle svg {
+        width: 14px;
+        height: 14px;
+    }
+    /* Chat messages on mobile */
+    .msg-user .msg-bubble {
+        padding: 10px 14px;
+        font-size: 0.88rem;
+    }
+    .msg-bot .msg-bubble {
+        padding: 16px 14px;
+    }
+    .answer-body {
+        font-size: 0.88rem;
+    }
+    .verse-card-box {
+        padding: 14px 14px;
+    }
+    .verse-arabic-text {
+        font-size: 1.15rem;
+        line-height: 2;
+    }
+    .footer-calligraphy {
+        flex-direction: column;
+        gap: 4px;
+        padding: 10px 0;
+    }
+    .ayah-quote {
+        font-size: 0.95rem;
+    }
+    .modal-card {
+        margin: 16px;
+        padding: 20px 16px;
+        max-height: 85vh;
+        overflow-y: auto;
+    }
+    .welcome-badge {
+        font-size: 0.72rem;
+    }
+    .hero-center {
+        margin-bottom: 4px;
+    }
+}
+
+/* ── Very Small Phone (≤380px) ── */
+@media (max-width: 380px) {
+    .hero-title {
+        font-size: 1.4rem;
+    }
+    .features-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+    }
+    .feature-card {
+        padding: 10px 6px;
+    }
+    .feature-card h3 {
+        font-size: 0.76rem;
+    }
+    .chip {
+        font-size: 0.65rem;
+        padding: 2px 6px;
+    }
+}
+
+/* Mobile menu button - hidden by default, shown on mobile */
+.mobile-menu-btn {
+    display: none !important;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-card);
+    color: var(--text-muted);
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+.mobile-menu-btn:hover {
+    color: var(--primary);
+    border-color: var(--primary);
+}
+.mobile-menu-btn svg {
+    width: 18px;
+    height: 18px;
 }
 
 /* ══════════════════════════════════════════════════════════

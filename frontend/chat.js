@@ -27,6 +27,26 @@ const navWhy = document.getElementById("nav-why");
 const guideModal = document.getElementById("guide-modal");
 const whyModal = document.getElementById("why-modal");
 
+// Mobile sidebar elements
+const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+const sidebar = document.getElementById("sidebar");
+const sidebarOverlay = document.getElementById("sidebar-overlay");
+
+function openSidebar() {
+    sidebar.classList.add("open");
+    sidebarOverlay.classList.add("show");
+}
+function closeSidebar() {
+    sidebar.classList.remove("open");
+    sidebarOverlay.classList.remove("show");
+}
+if (mobileMenuBtn) {
+    mobileMenuBtn.addEventListener("click", openSidebar);
+}
+if (sidebarOverlay) {
+    sidebarOverlay.addEventListener("click", closeSidebar);
+}
+
 // ── Theme Handling (Default: Dark Mode) ──
 function initTheme() {
     // Force default to dark on load
