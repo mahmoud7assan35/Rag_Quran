@@ -31,17 +31,21 @@ const whyModal = document.getElementById("why-modal");
 const mobileMenuBtn = document.getElementById("mobile-menu-btn");
 const sidebar = document.getElementById("sidebar");
 const sidebarOverlay = document.getElementById("sidebar-overlay");
+const sidebarCloseBtn = document.getElementById("sidebar-close-btn");
 
 function openSidebar() {
-    sidebar.classList.add("open");
-    sidebarOverlay.classList.add("show");
+    if (sidebar) sidebar.classList.add("open");
+    if (sidebarOverlay) sidebarOverlay.classList.add("show");
 }
 function closeSidebar() {
-    sidebar.classList.remove("open");
-    sidebarOverlay.classList.remove("show");
+    if (sidebar) sidebar.classList.remove("open");
+    if (sidebarOverlay) sidebarOverlay.classList.remove("show");
 }
 if (mobileMenuBtn) {
     mobileMenuBtn.addEventListener("click", openSidebar);
+}
+if (sidebarCloseBtn) {
+    sidebarCloseBtn.addEventListener("click", closeSidebar);
 }
 if (sidebarOverlay) {
     sidebarOverlay.addEventListener("click", closeSidebar);
@@ -110,6 +114,7 @@ function resetToHome() {
     questionInput.value = "";
     if (bottomQuestionInput) bottomQuestionInput.value = "";
     document.querySelectorAll(".history-item").forEach(el => el.classList.remove("active"));
+    closeSidebar();
 }
 
 newChatBtn.addEventListener("click", resetToHome);
@@ -134,6 +139,7 @@ function bindHistoryItems() {
         item.onclick = () => {
             document.querySelectorAll(".history-item").forEach(el => el.classList.remove("active"));
             item.classList.add("active");
+            closeSidebar();
             const query = item.getAttribute("data-query");
             if (query) {
                 handleSearch(query);
@@ -186,6 +192,7 @@ bottomSearchForm.addEventListener("submit", (e) => {
 
 // ── Main Search Handler ──
 async function handleSearch(query) {
+    closeSidebar();
     // Switch view to chat mode
     heroSection.style.display = "none";
     chatSection.style.display = "block";

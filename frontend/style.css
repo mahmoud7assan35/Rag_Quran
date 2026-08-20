@@ -1223,6 +1223,68 @@ body.dark-theme .fiqh-alert-banner {
     }
 }
 
+/* ── Mobile UI Elements (Hidden on Desktop) ── */
+.mobile-menu-btn {
+    display: none;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    flex-shrink: 0;
+}
+
+.mobile-menu-btn:hover {
+    color: var(--primary);
+    border-color: var(--primary);
+    background-color: var(--primary-soft);
+}
+
+.mobile-menu-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+.sidebar-close-btn {
+    display: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-card);
+    color: var(--text-muted);
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    font-weight: 700;
+    transition: var(--transition);
+    margin-right: auto;
+}
+
+.sidebar-close-btn:hover {
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(2px);
+    z-index: 9998;
+}
+
+.sidebar-overlay.show {
+    display: block;
+}
+
 /* ── Responsive ── */
 
 /* ── Tablet (≤1100px) ── */
@@ -1235,30 +1297,28 @@ body.dark-theme .fiqh-alert-banner {
 /* ── Small Tablet / Large Phone (≤900px) ── */
 @media (max-width: 900px) {
     .sidebar {
-        position: fixed;
-        top: 0;
-        right: -320px;
-        width: 290px;
-        height: 100vh;
-        z-index: 1000;
-        transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-        box-shadow: -8px 0 30px rgba(0,0,0,0.3);
+        position: fixed !important;
+        top: 0 !important;
+        right: -320px !important;
+        width: 290px !important;
+        height: 100vh !important;
+        z-index: 9999 !important;
+        transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        box-shadow: -8px 0 30px rgba(0,0,0,0.35) !important;
     }
     .sidebar.open {
-        right: 0;
-    }
-    .sidebar-overlay {
-        display: none;
-        position: fixed;
-        inset: 0;
-        background: rgba(0,0,0,0.5);
-        z-index: 999;
-    }
-    .sidebar-overlay.show {
-        display: block;
+        right: 0 !important;
     }
     .mobile-menu-btn {
         display: flex !important;
+    }
+    .sidebar-close-btn {
+        display: flex !important;
+    }
+    .sidebar-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
     }
     .features-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -1441,29 +1501,6 @@ body.dark-theme .fiqh-alert-banner {
         font-size: 0.65rem;
         padding: 2px 6px;
     }
-}
-
-/* Mobile menu button - hidden by default, shown on mobile */
-.mobile-menu-btn {
-    display: none !important;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    border: 1px solid var(--border-color);
-    background-color: var(--bg-card);
-    color: var(--text-muted);
-    cursor: pointer;
-    align-items: center;
-    justify-content: center;
-    transition: var(--transition);
-}
-.mobile-menu-btn:hover {
-    color: var(--primary);
-    border-color: var(--primary);
-}
-.mobile-menu-btn svg {
-    width: 18px;
-    height: 18px;
 }
 
 /* ══════════════════════════════════════════════════════════
